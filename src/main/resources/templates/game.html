@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Dice Tournament</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <div class="game-container">
+
+        <h1>🎲 Dice Tournament</h1>
+        <h2>Quick Match</h2>
+
+
+        <div class="players">
+
+            <div class="player-card">
+                <h2>Player 1</h2>
+
+                <div class="dice">
+                    🎲 🎲 🎲
+                </div>
+
+                <h3>Hand Result</h3>
+
+                <p id="playerOneResult">
+                    -
+                </p>
+
+            </div>
+
+
+
+            <div class="vs">
+                VS
+            </div>
+
+
+
+            <div class="player-card">
+                <h2>Player 2</h2>
+
+                <div class="dice">
+                    🎲 🎲 🎲
+                </div>
+
+                <h3>Hand Result</h3>
+
+                <p id="playerTwoResult">
+                    -
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="winner-box">
+
+            <h2>🏆 Winner</h2>
+
+            <p id="winner">
+                -
+            </p>
+
+        </div>
+
+
+
+        <button onclick="playGame()">
+            Roll Dice
+        </button>
+
+
+    </div>
+
+
+    <script>
+
+        function playGame() {
+
+            fetch('/api/game/quick-match')
+                .then(response => response.json())
+                .then(data => {
+
+                    document.getElementById("playerOneResult").innerHTML =
+                        data.playerOneResult.handType +
+                        " (Strength: " + data.playerOneResult.strength + ")";
+
+
+                    document.getElementById("playerTwoResult").innerHTML =
+                        data.playerTwoResult.handType +
+                        " (Strength: " + data.playerTwoResult.strength + ")";
+
+
+                    document.getElementById("winner").innerHTML =
+                        data.winner;
+
+                });
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>
